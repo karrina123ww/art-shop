@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<div class="container my-5">
+    <h1 class="mb-4">Управление категориями</h1>
+
+    <!-- Уведомления об ошибках -->
+    <% if (error === 'exists') { %>
+        <div class="alert alert-danger">Категория с таким названием уже существует.</div>
+    <% } else if (error === 'has_products') { %>
+        <div class="alert alert-danger">Нельзя удалить категорию, пока в ней есть товары.</div>
+    <% } else if (error === 'unknown') { %>
+        <div class="alert alert-danger">Ошибка при удалении категории.</div>
+    <% } %>
+
+    <div class="row">
+        <!-- Форма добавления -->
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">Добавить категорию</h5>
+                    <form action="/admin/categories/add" method="POST">
+                        <div class="mb-3">
+                            <input type="text" name="name" class="form-control" placeholder="Название категории" required>
+                        </div>
+                        <button type="submit" class="btn btn-purple w-100">Добавить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список категорий -->
+        <div class="col-md-8">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% categories.forEach(cat => { %>
+                        <tr>
+                            <td><%= cat.id %></td>
+                            <td><%= cat.name %></td>
+                            <td>
+                                <form action="/admin/categories/<%= cat.id %>/delete" method="POST" onsubmit="return confirm('Удалить категорию?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

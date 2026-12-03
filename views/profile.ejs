@@ -3,7 +3,7 @@
 <div class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>Личный кабинет</h1>
-        <span class="fs-5">Здравствуйте, <strong><%= user.name %></strong>!</span>
+        <span class="fs-5">Здравствуйте, <%= user.name %>!</span>
     </div>
 
     <% if (success === 'deleted') { %>
@@ -15,9 +15,9 @@
 
     <h3 class="mb-3">Мои заказы</h3>
 
-    <% if (orders.length === 0) { %>
-        <div class="alert alert-info">У вас пока нет заказов. <a href="/catalog">Перейти в каталог</a></div>
-    <% } else { %>
+        <% if (orders.length === 0) { %>
+            <p>У вас пока нет заказов. <a href="/catalog" class="text-decoration-none" style="color: #4a2f58;">Перейти в каталог</a></p>
+        <% } else { %>
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead class="table-light">
@@ -46,13 +46,16 @@
                                         'new': 'Новый',
                                         'processing': 'В обработке',
                                         'shipped': 'Отправлен',
-                                        'completed': 'Выполнен',
+                                        'confirmed': 'Выполнен',
                                         'cancelled': 'Отменен'
                                     };
                                 %>
                                 <span class="badge <%= order.status === 'new' ? 'bg-purple' : 'bg-secondary' %>">
                                     <%= statusMap[order.status] || order.status %>
                                 </span>
+                                    <% if (order.status === 'cancelled' && order.cancel_reason) { %>
+                                        <div class="text-danger small mt-1">Причина: <%= order.cancel_reason %></div>
+                                    <% } %>
                             </td>
                             <td>
                                 <% if (order.status === 'new') { %>
